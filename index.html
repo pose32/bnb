@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #172554;
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 25px;
+        }
+
+        .logo h2 {
+            color: #60a5fa;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-top: 5px;
+        }
+
+        .menu {
+            list-style: none;
+        }
+
+        .menu li {
+            padding: 14px 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu li:hover,
+        .menu li.active {
+            background: #2563eb;
+        }
+
+        .menu li span {
+            margin-right: 10px;
+        }
+
+        /* Main */
+        .main {
+            margin-left: 240px;
+            width: calc(100% - 240px);
+        }
+
+        .topbar {
+            background: white;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        .topbar h1 {
+            font-size: 22px;
+            color: #172554;
+        }
+
+        .admin {
+            background: #eff6ff;
+            padding: 10px 15px;
+            border-radius: 20px;
+            color: #1d4ed8;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card .number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #172554;
+        }
+
+        .card.blue {
+            border-left: 5px solid #2563eb;
+        }
+
+        .card.green {
+            border-left: 5px solid #16a34a;
+        }
+
+        .card.orange {
+            border-left: 5px solid #f59e0b;
+        }
+
+        .card.red {
+            border-left: 5px solid #dc2626;
+        }
+
+        /* Tables */
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-header h2 {
+            color: #172554;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Buttons */
+        button {
+            border: none;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-success {
+            background: #16a34a;
+            color: white;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #475569;
+        }
+
+        input,
+        select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2563eb;
+        }
+
+        .form-actions {
+            margin-top: 20px;
+        }
+
+        /* Search */
+        .search {
+            width: 280px;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge-paid {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-pending {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 65px;
+            }
+
+            .logo h2,
+            .logo p,
+            .menu li strong {
+                display: none;
+            }
+
+            .menu li {
+                text-align: center;
+                padding: 18px 5px;
+            }
+
+            .menu li span {
+                margin: 0;
+                font-size: 20px;
+            }
+
+            .main {
+                margin-left: 65px;
+                width: calc(100% - 65px);
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 17px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .search {
+                width: 100%;
+            }
+
+            .section-header {
+                gap: 10px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>EduManage</h2>
+            <p>School Management System</p>
+        </div>
+
+        <ul class="menu">
+            <li class="active" onclick="showPage('dashboard', this)">
+                <span>🏠</span>
+                <strong>Dashboard</strong>
+            </li>
+
+            <li onclick="showPage('students', this)">
+                <span>👨‍🎓</span>
+                <strong>Students</strong>
+            </li>
+
+            <li onclick="showPage('addStudent', this)">
+                <span>➕</span>
+                <strong>Add Student</strong>
+            </li>
+
+            <li onclick="showPage('attendance', this)">
+                <span>📋</span>
+                <strong>Attendance</strong>
+            </li>
+
+            <li onclick="showPage('results', this)">
+                <span>📊</span>
+                <strong>Results</strong>
+            </li>
+
+            <li onclick="showPage('fees', this)">
+                <span>💰</span>
+                <strong>Fees</strong>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="topbar">
+            <h1 id="pageTitle">Dashboard</h1>
+            <div class="admin">👤 Administrator</div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page active">
+
+                <div class="cards">
+
+                    <div class="card blue">
+                        <h3>Total Students</h3>
+                        <div class="number" id="totalStudents">0</div>
+                    </div>
+
+                    <div class="card green">
+                        <h3>Present Today</h3>
+                        <div class="number" id="presentStudents">0</div>
+                    </div>
+
+                    <div class="card orange">
+                        <h3>Teachers</h3>
+                        <div class="number">25</div>
+                    </div>
+
+                    <div class="card red">
+                        <h3>Fees Pending</h3>
+                        <div class="number" id="pendingFees">0</div>
+                    </div>
+
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Recent Students</h2>
+                        <button class="btn-primary"
+                                onclick="showPage('addStudent')">
+                            + Add Student
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Gender</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentStudents">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- STUDENTS -->
+            <section id="students" class="page">
+
+                <div class="section">
+
+                    <div class="section-header">
+                        <h2>Student Management</h2>
+
+                        <input
+                            type="text"
+                            id="studentSearch"
+                            class="search"
+                            placeholder="Search students..."
+                            onkeyup="searchStudents()"
+                        >
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Gender</th>
+                                    <th>Phone</th>
+                                    <th>Fee Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentTable">
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADD STUDENT -->
+            <section id="addStudent" class="page">
+
+                <div class="section">
+
+                    <h2 style="margin-bottom:20px;">
+                        Register New Student
+                    </h2>
+
+                    <form id="studentForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input
+                                    type="text"
+                                    id="studentName"
+                                    placeholder="Enter student's name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label>Class</label>
+
+                                <select id="studentClass" required>
+                                    <option value="">Select Class</option>
+                                    <option>Grade 1</option>
+                                    <option>Grade 2</option>
+                                    <option>Grade 3</option>
+                                    <option>Grade 4</option>
+                                    <option>Grade 5</option>
+                                    <option>Grade 6</option>
+                                    <option>Grade 7</option>
+                                    <option>Grade 8</option>
+                                    <option>Grade 9</option>
+                                    <option>Grade 10</option>
+                                    <option>Grade 11</option>
+                                    <option>Grade 12</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Gender</label>
+
+                                <select id="studentGender" required>
+                                    <option value="">Select Gender</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Phone Number</label>
+
+                                <input
+                                    type="tel"
+                                    id="studentPhone"
+                                    placeholder="Enter phone number"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email</label>
+
+                                <input
+                                    type="email"
+                                    id="studentEmail"
+                                    placeholder="Enter email"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label>Fee Status</label>
+
+                                <select id="studentFee">
+                                    <option value="Paid">Paid</option>
+                                    <option value="Pending">Pending</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                class="btn-primary"
+                            >
+                                Save Student
+                            </button>
+
+                            <button
+                                type="reset"
+                                style="background:#e2e8f0;"
+                            >
+                                Clear
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ATTENDANCE -->
+            <section id="attendance" class="page">
+
+                <div class="section">
+
+                    <div class="section-header">
+                        <h2>Daily Attendance</h2>
+
+                        <button
+                            class="btn-success"
+                            onclick="markAllPresent()"
+                        >
+                            Mark All Present
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Class</th>
+                                    <th>Attendance</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="attendanceTable">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESULTS -->
+            <section id="results" class="page">
+
+                <div class="section">
+
+                    <h2 style="margin-bottom:20px;">
+                        Student Results
+                    </h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Student</label>
+
+                            <select id="resultStudent">
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Subject</label>
+
+                            <input
+                                type="text"
+                                id="resultSubject"
+                                placeholder="e.g. Mathematics"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label>Marks</label>
+
+                            <input
+                                type="number"
+                                id="resultMarks"
+                                min="0"
+                                max="100"
+                                placeholder="0 - 100"
+                            >
+                        </div>
+
+                    </div>
+
+                    <br>
+
+                    <button
+                        class="btn-primary"
+                        onclick="addResult()"
+                    >
+                        Save Result
+                    </button>
+
+                </div>
+
+                <div class="section">
+
+                    <h2 style="margin-bottom:15px;">
+                        Results Records
+                    </h2>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Subject</th>
+                                    <th>Marks</th>
+                                    <th>Grade</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="resultsTable">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FEES -->
+            <section id="fees" class="page">
+
+                <div class="section">
+
+                    <h2 style="margin-bottom:20px;">
+                        School Fees
+                    </h2>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Class</th>
+                                    <th>Fee Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="feesTable">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+</div>
+
+
+<script>
+
+    // -----------------------------
+    // DATA
+    // -----------------------------
+
+    let students = JSON.parse(
+        localStorage.getItem("students")
+    ) || [
+        {
+            id: "ST001",
+            name: "John Kamau",
+            className: "Grade 8",
+            gender: "Male",
+            phone: "0712345678",
+            email: "john@example.com",
+            fee: "Paid"
+        },
+        {
+            id: "ST002",
+            name: "Mary Wanjiku",
+            className: "Grade 9",
+            gender: "Female",
+            phone: "0723456789",
+            email: "mary@example.com",
+            fee: "Pending"
+        },
+        {
+            id: "ST003",
+            name: "David Otieno",
+            className: "Grade 7",
+            gender: "Male",
+            phone: "0734567890",
+            email: "david@example.com",
+            fee: "Paid"
+        }
+    ];
+
+    let attendance = JSON.parse(
+        localStorage.getItem("attendance")
+    ) || {};
+
+    let results = JSON.parse(
+        localStorage.getItem("results")
+    ) || [];
+
+
+    // -----------------------------
+    // PAGE NAVIGATION
+    // -----------------------------
+
+    function showPage(pageId, element) {
+
+        document.querySelectorAll(".page")
+            .forEach(page => {
+                page.classList.remove("active");
+            });
+
+        document.getElementById(pageId)
+            .classList.add("active");
+
+        document.querySelectorAll(".menu li")
+            .forEach(item => {
+                item.classList.remove("active");
+            });
+
+        if (element) {
+            element.classList.add("active");
+        }
+
+        const titles = {
+            dashboard: "Dashboard",
+            students: "Students",
+            addStudent: "Add Student",
+            attendance: "Attendance",
+            results: "Results",
+            fees: "Fees"
+        };
+
+        document.getElementById("pageTitle")
+            .textContent = titles[pageId];
+
+        if (pageId === "students") {
+            displayStudents();
+        }
+
+        if (pageId === "attendance") {
+            displayAttendance();
+        }
+
+        if (pageId === "results") {
+            displayResults();
+            populateResultStudents();
+        }
+
+        if (pageId === "fees") {
+            displayFees();
+        }
+    }
+
+
+    // -----------------------------
+    // SAVE DATA
+    // -----------------------------
+
+    function saveData() {
+
+        localStorage.setItem(
+            "students",
+            JSON.stringify(students)
+        );
+
+        localStorage.setItem(
+            "attendance",
+            JSON.stringify(attendance)
+        );
+
+        localStorage.setItem(
+            "results",
+            JSON.stringify(results)
+        );
+    }
+
+
+    // -----------------------------
+    // DASHBOARD
+    // -----------------------------
+
+    function updateDashboard() {
+
+        document.getElementById("totalStudents")
+            .textContent = students.length;
+
+        const pending = students.filter(
+            student => student.fee === "Pending"
+        ).length;
+
+        document.getElementById("pendingFees")
+            .textContent = pending;
+
+        const today = new Date()
+            .toISOString()
+            .split("T")[0];
+
+        const present = students.filter(
+            student => attendance[today + "_" + student.id] === "Present"
+        ).length;
+
+        document.getElementById("presentStudents")
+            .textContent = present;
+
+        const recent = document.getElementById(
+            "recentStudents"
+        );
+
+        recent.innerHTML = "";
+
+        students.slice(-5).reverse().forEach(student => {
+
+            recent.innerHTML += `
+                <tr>
+                    <td>${student.id}</td>
+                    <td>${student.name}</td>
+                    <td>${student.className}</td>
+                    <td>${student.gender}</td>
+                </tr>
+            `;
+        });
+    }
+
+
+    // -----------------------------
+    // ADD STUDENT
+    // -----------------------------
+
+    document.getElementById("studentForm")
+        .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const newStudent = {
+
+            id: "ST" + String(
+                students.length + 1
+            ).padStart(3, "0"),
+
+            name: document.getElementById(
+                "studentName"
+            ).value,
+
+            className: document.getElementById(
+                "studentClass"
+            ).value,
+
+            gender: document.getElementById(
+                "studentGender"
+            ).value,
+
+            phone: document.getElementById(
+                "studentPhone"
+            ).value,
+
+            email: document.getElementById(
+                "studentEmail"
+            ).value,
+
+            fee: document.getElementById(
+                "studentFee"
+            ).value
+        };
+
+        students.push(newStudent);
+
+        saveData();
+        updateDashboard();
+
+        alert(
+            "Student registered successfully!"
+        );
+
+        this.reset();
+
+        showPage("students");
+
+    });
+
+
+    // -----------------------------
+    // DISPLAY STUDENTS
+    // -----------------------------
+
+    function displayStudents(list = students) {
+
+        const table = document.getElementById(
+            "studentTable"
+        );
+
+        table.innerHTML = "";
+
+        if (list.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align:center;">
+                        No students found
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        list.forEach(student => {
+
+            table.innerHTML += `
+
+                <tr>
+
+                    <td>${student.id}</td>
+
+                    <td>${student.name}</td>
+
+                    <td>${student.className}</td>
+
+                    <td>${student.gender}</td>
+
+                    <td>${student.phone}</td>
+
+                    <td>
+                        <span class="badge ${
+                            student.fee === "Paid"
+                            ? "badge-paid"
+                            : "badge-pending"
+                        }">
+                            ${student.fee}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="btn-danger"
+                            onclick="deleteStudent('${student.id}')"
+                        >
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+        });
+    }
+
+
+    // -----------------------------
+    // SEARCH
+    // -----------------------------
+
+    function searchStudents() {
+
+        const search = document
+            .getElementById("studentSearch")
+            .value
+            .toLowerCase();
+
+        const filtered = students.filter(student =>
+
+            student.name.toLowerCase()
+                .includes(search) ||
+
+            student.id.toLowerCase()
+                .includes(search) ||
+
+            student.className.toLowerCase()
+                .includes(search)
+
+        );
+
+        displayStudents(filtered);
+    }
+
+
+    // -----------------------------
+    // DELETE STUDENT
+    // -----------------------------
+
+    function deleteStudent(id) {
+
+        const student = students.find(
+            s => s.id === id
+        );
+
+        if (!student) return;
+
+        const confirmDelete = confirm(
+            `Delete ${student.name}?`
+        );
+
+        if (!confirmDelete) return;
+
+        students = students.filter(
+            s => s.id !== id
+        );
+
+        saveData();
+        updateDashboard();
+        displayStudents();
+
+    }
+
+
+    // -----------------------------
+    // ATTENDANCE
+    // -----------------------------
+
+    function displayAttendance() {
+
+        const table = document.getElementById(
+            "attendanceTable"
+        );
+
+        table.innerHTML = "";
+
+        const today = new Date()
+            .toISOString()
+            .split("T")[0];
+
+        students.forEach(student => {
+
+            const key =
+                today + "_" + student.id;
+
+            const current =
+                attendance[key] || "Absent";
+
+            table.innerHTML += `
+
+                <tr>
+
+                    <td>${student.name}</td>
+
+                    <td>${student.className}</td>
+
+                    <td>
+
+                        <select
+                            onchange="setAttendance(
+                                '${student.id}',
+                                this.value
+                            )"
+                        >
+
+                            <option
+                                ${
+                                    current === "Present"
+                                    ? "selected"
+                                    : ""
+                                }
+                            >
+                                Present
+                            </option>
+
+                            <option
+                                ${
+                                    current === "Absent"
+                                    ? "selected"
+                                    : ""
+                                }
+                            >
+                                Absent
+                            </option>
+
+                        </select>
+
+                    </td>
+
+                </tr>
+            `;
+        });
+    }
+
+
+    function setAttendance(id, status) {
+
+        const today = new Date()
+            .toISOString()
+            .split("T")[0];
+
+        attendance[
+            today + "_" + id
+        ] = status;
+
+        saveData();
+        updateDashboard();
+
+    }
+
+
+    function markAllPresent() {
+
+        const today = new Date()
+            .toISOString()
+            .split("T")[0];
+
+        students.forEach(student => {
+
+            attendance[
+                today + "_" + student.id
+            ] = "Present";
+
+        });
+
+        saveData();
+        displayAttendance();
+        updateDashboard();
+
+        alert(
+            "All students marked present."
+        );
+    }
+
+
+    // -----------------------------
+    // RESULTS
+    // -----------------------------
+
+    function populateResultStudents() {
+
+        const select =
+            document.getElementById(
+                "resultStudent"
+            );
+
+        select.innerHTML =
+            `<option value="">Select Student</option>`;
+
+        students.forEach(student => {
+
+            select.innerHTML += `
+                <option value="${student.id}">
+                    ${student.name}
+                </option>
+            `;
+
+        });
+    }
+
+
+    function getGrade(mark) {
+
+        if (mark >= 80) return "A";
+        if (mark >= 70) return "B";
+        if (mark >= 60) return "C";
+        if (mark >= 50) return "D";
+
+        return "E";
+    }
+
+
+    function addResult() {
+
+        const studentId =
+            document.getElementById(
+                "resultStudent"
+            ).value;
+
+        const subject =
+            document.getElementById(
+                "resultSubject"
+            ).value;
+
+        const marks = Number(
+            document.getElementById(
+                "resultMarks"
+            ).value
+        );
+
+        if (!studentId || !subject || isNaN(marks)) {
+
+            alert(
+                "Please fill in all result fields."
+            );
+
+            return;
+        }
+
+        if (marks < 0 || marks > 100) {
+
+            alert(
+                "Marks must be between 0 and 100."
+            );
+
+            return;
+        }
+
+        const student =
+            students.find(
+                s => s.id === studentId
+            );
+
+        results.push({
+
+            student: student.name,
+
+            subject: subject,
+
+            marks: marks,
+
+            grade: getGrade(marks)
+
+        });
+
+        saveData();
+        displayResults();
+
+        document.getElementById(
+            "resultSubject"
+        ).value = "";
+
+        document.getElementById(
+            "resultMarks"
+        ).value = "";
+
+        alert(
+            "Result saved successfully!"
+        );
+
+    }
+
+
+    function displayResults() {
+
+        const table =
+            document.getElementById(
+                "resultsTable"
+            );
+
+        table.innerHTML = "";
+
+        results.forEach(result => {
+
+            table.innerHTML += `
+
+                <tr>
+
+                    <td>${result.student}</td>
+
+                    <td>${result.subject}</td>
+
+                    <td>${result.marks}</td>
+
+                    <td>
+                        <strong>
+                            ${result.grade}
+                        </strong>
+                    </td>
+
+                </tr>
+            `;
+
+        });
+    }
+
+
+    // -----------------------------
+    // FEES
+    // -----------------------------
+
+    function displayFees() {
+
+        const table =
+            document.getElementById(
+                "feesTable"
+            );
+
+        table.innerHTML = "";
+
+        students.forEach(student => {
+
+            table.innerHTML += `
+
+                <tr>
+
+                    <td>${student.name}</td>
+
+                    <td>${student.className}</td>
+
+                    <td>
+
+                        <span class="badge ${
+                            student.fee === "Paid"
+                            ? "badge-paid"
+                            : "badge-pending"
+                        }">
+                            ${student.fee}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="${
+                                student.fee === "Paid"
+                                ? "btn-danger"
+                                : "btn-success"
+                            }"
+                            onclick="toggleFee('${student.id}')"
+                        >
+
+                            ${
+                                student.fee === "Paid"
+                                ? "Mark Pending"
+                                : "Mark Paid"
+                            }
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        });
+    }
+
+
+    function toggleFee(id) {
+
+        const student =
+            students.find(
+                s => s.id === id
+            );
+
+        if (!student) return;
+
+        student.fee =
+            student.fee === "Paid"
+            ? "Pending"
+            : "Paid";
+
+        saveData();
+        displayFees();
+        updateDashboard();
+
+    }
+
+
+    // -----------------------------
+    // INITIALIZE
+    // -----------------------------
+
+    updateDashboard();
+    displayStudents();
+
+</script>
+
+</body>
+</html>
